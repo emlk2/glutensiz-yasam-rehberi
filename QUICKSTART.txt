@@ -1,0 +1,18 @@
+"""
+Quick Start Guide
+"""
+
+# BACKEND
+# Terminal 1'de:
+# cd "c:\Users\emelk\Desktop\glutensiz yaşam rehberi\backend"
+# venv\Scripts\python.exe -m uvicorn main:app --reload --host 0.0.0.0 --port 8000
+
+# FRONTEND
+# Terminal 2'de:
+# cd "c:\Users\emelk\Desktop\glutensiz yaşam rehberi\frontend"
+# npm run dev
+
+# URLs
+# Frontend: http://localhost:3000
+# Backend API: http://localhost:8000
+# Swagger Docs: http://localhost:8000/docs

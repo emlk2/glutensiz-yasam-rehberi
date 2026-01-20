@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Test - Glutensiz Yaşam Rehberi</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 50px auto; }
+        .test { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .success { border-color: #28a745; background: #d4edda; }
+        .error { border-color: #dc3545; background: #f8d7da; }
+        button { padding: 10px 20px; margin-right: 10px; cursor: pointer; }
+        pre { background: #f4f4f4; padding: 10px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h1>🔍 Glutensiz Yaşam Rehberi - API Test</h1>
+    
+    <div class="test">
+        <h3>✅ Backend Health Check</h3>
+        <button onclick="testHealth()">Test Health</button>
+        <pre id="healthResult">Henüz test edilmedi...</pre>
+    </div>
+
+    <div class="test">
+        <h3>📦 Test 1: Güvenli Ürün (8696000000001)</h3>
+        <button onclick="testSafeProduct()">Tarama Yap</button>
+        <pre id="safeProductResult">Henüz test edilmedi...</pre>
+    </div>
+
+    <div class="test">
+        <h3>🔴 Test 2: Tehlikeli Ürün (8696000000003)</h3>
+        <button onclick="testDangerousProduct()">Tarama Yap</button>
+        <pre id="dangerousProductResult">Henüz test edilmedi...</pre>
+    </div>
+
+    <div class="test">
+        <h3>📝 Test 3: Metin Analizi (Buğday unu)</h3>
+        <button onclick="testTextAnalysis()">Analiz Yap</button>
+        <pre id="textResult">Henüz test edilmedi...</pre>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:8000';
+
+        async function testHealth() {
+            try {
+                const res = await fetch(`${API_URL}/health`);
+                const data = await res.json();
+                document.getElementById('healthResult').textContent = 
+                    `✅ Status: ${res.status}\n${JSON.stringify(data, null, 2)}`;
+            } catch (e) {
+                document.getElementById('healthResult').textContent = 
+                    `❌ Hata: ${e.message}`;
+            }
+        }
+
+        async function testSafeProduct() {
+            try {
+                const res = await fetch(`${API_URL}/api/v1/scan/barcode`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({barcode: '8696000000001'})
+                });
+                const data = await res.json();
+                document.getElementById('safeProductResult').textContent = 
+                    `✅ Status: ${res.status}\n${JSON.stringify(data, null, 2)}`;
+            } catch (e) {
+                document.getElementById('safeProductResult').textContent = 
+                    `❌ Hata: ${e.message}`;
+            }
+        }
+
+        async function testDangerousProduct() {
+            try {
+                const res = await fetch(`${API_URL}/api/v1/scan/barcode`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({barcode: '8696000000003'})
+                });
+                const data = await res.json();
+                document.getElementById('dangerousProductResult').textContent = 
+                    `✅ Status: ${res.status}\n${JSON.stringify(data, null, 2)}`;
+            } catch (e) {
+                document.getElementById('dangerousProductResult').textContent = 
+                    `❌ Hata: ${e.message}`;
+            }
+        }
+
+        async function testTextAnalysis() {
+            try {
+                const res = await fetch(`${API_URL}/api/v1/analyze/text?text=Buğday%20unu,%20su,%20tuz`, {
+                    method: 'POST'
+                });
+                const data = await res.json();
+                document.getElementById('textResult').textContent = 
+                    `✅ Status: ${res.status}\n${JSON.stringify(data, null, 2)}`;
+            } catch (e) {
+                document.getElementById('textResult').textContent = 
+                    `❌ Hata: ${e.message}`;
+            }
+        }
+
+        // Sayfa açılınca health check yap
+        window.onload = testHealth;
+    </script>
+</body>
+</html>
